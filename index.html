@@ -1,0 +1,78 @@
+12.10 8:30 pm
+<!DOCTYPE html>
+<html>
+<head>
+<title>Background Remover</title>
+<style>
+body{
+ font-family: Arial;
+ background:#0f172a;
+ color:white;
+ text-align:center;
+}
+.upload-box{
+ border:2px dashed white;
+ padding:20px;
+ width:300px;
+ margin:auto;
+}
+button{
+ padding:10px 30px;
+ font-size:18px;
+ cursor:pointer;
+}
+img{
+ max-width:300px;
+ margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>MY BACKGROUND REMOVER</h2>
+
+<div class="upload-box">
+ <input type="file" id="file">
+</div>
+
+<br>
+
+<button onclick="removeBg()">REMOVE BG</button>
+
+<h3>RESULT:</h3>
+<img id="result"/>
+
+<script>
+async function removeBg(){
+
+ let fileInput = document.getElementById("file");
+ let file = fileInput.files[0];
+
+ if(!file){
+   alert("Photo select karo!");
+   return;
+ }
+
+ let form = new FormData();
+ form.append("image_file", file);
+
+ let response = await fetch(
+   "https://api.remove.bg/v1.0/removebg",
+   {
+     method:"POST",
+     headers:{
+        "X-Api-Key":"cb7fHMnJaMLgPt6NLfLhubqv"
+     },
+     body:form
+   }
+ );
+
+ let blob = await response.blob();
+ document.getElementById("result").src =
+      URL.createObjectURL(blob);
+}
+</script>
+
+</body>
+</html>
